@@ -87,8 +87,13 @@ export function fromUnit(e) {
   return { kind: e.kind, system: e.short_name, unit: e.unit, tg, unitName: e.tag ?? "", tgName: e.alpha_tag ?? "", text: `${e.kind} ${e.unit}${tg != null ? ` ${tg}` : ""} ${e.time}` };
 }
 
-/** The log line kinds the topic `unit` also sends: once it does, they're taken from there. */
-export const UNIT_KINDS = new Set(["registration", "deregistration", "affiliation", "acknowledge", "location", "data_grant", "answer_request", "call_alert", "emergency_alarm"]);
+/**
+ * The log line kinds the topic `unit` also sends: once it does, they're taken
+ * from there and only there. Its other kinds are let go: a private call
+ * (`private_call`) is a grant, which comes in the log (`uu_v_grant`) with the
+ * group grants, and `other` is a kind newer than this game.
+ */
+export const UNIT_KINDS = new Set(["registration", "deregistration", "affiliation", "acknowledge", "location", "data_grant", "answer_request", "call_alert", "emergency_alarm", "position", "alias"]);
 
 /**
  * What a control message is about: { tg, unit }, as a unit event has them,

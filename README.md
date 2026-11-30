@@ -170,6 +170,8 @@ The page subscribes to two of the recorder's topics. Grants and the rest of the 
 come as `log` lines; what radios do (affiliations, registrations) comes as `unitEvent`s on topic
 `unit`, with the radio and the talkgroup and their names. A recorder of 0.4.1 or older has no `unit`
 topic and sends those as log lines too, so until a unit event comes, they're taken from the log.
+A recorder newer than 0.5.3 also sends private calls on the topic (`private_call`); those are grants,
+taken from the log with the rest, and a kind the game doesn't know (`other`) is let go.
 
 Releases: set the version in `interface/interface.json`, add it to `CHANGELOG.md`, and push a tag
 `v<version>`. The release workflow packages `interface/` and publishes it.

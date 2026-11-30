@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1]
+
+- Follows the `unit` topic of Trunk Recorder Pro after v0.5.3, which also sends private calls,
+  positions and aliases (and `other`, for a kind newer than the game). Positions and aliases were
+  taken from both the topic and the log, so each could count twice; now only from the topic. A
+  private call is still a grant from the log, and kinds the game doesn't know are let go.
+
 ## [0.4.0]
 
 - Affiliations and registrations come from the recorder's `unit` topic: the radio, the talkgroup

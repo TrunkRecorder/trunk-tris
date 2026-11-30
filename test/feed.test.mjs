@@ -82,3 +82,10 @@ test("a message's own piece, with no bag", () => {
   for (const [kind, group] of Object.entries(KINDS)) for (let i = 0; i < 10; i++) assert.ok(GROUPS[group].includes(pieceOf({ kind, text: `${kind} ${i}` })));
   assert.equal(pieceOf({ kind: "update", text: "Update TG 1" }), null);
 });
+
+test("the unit topic's newer kinds: positions and aliases from it, private calls from the log", () => {
+  for (const kind of ["position", "alias"]) assert.ok(UNIT_KINDS.has(kind), kind);
+  for (const kind of ["private_call", "other"]) assert.ok(!UNIT_KINDS.has(kind), `${kind} isn't taken from the topic`);
+  assert.ok(!UNIT_KINDS.has("uu_v_grant"), "a private call's grant comes in the log");
+  assert.ok(GROUPS.grant.includes(pieceOf({ kind: "uu_v_grant", text: "uu_v_grant 1" })));
+});
