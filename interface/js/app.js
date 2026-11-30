@@ -131,7 +131,7 @@ function offer(line) {
 let unitTopic = false;
 rec.on("unitEvent", (m) => {
   unitTopic = true;
-  if (!paused() && m.event) offer(fromUnit(m.event));
+  if (!paused() && UNIT_KINDS.has(m.event?.kind)) offer(fromUnit(m.event));
 });
 rec.on("log", (m) => {
   if (paused()) return;
