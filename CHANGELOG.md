@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.2]
+
+- Live audio works with one game on the screen on Trunk Recorder Pro 0.8.3, which is asked for a
+  system's live audio by its id instead of its short name. Older recorders are still asked by the
+  short name.
+
 ## [0.4.1]
 
 - Follows the `unit` topic of Trunk Recorder Pro after v0.5.3, which also sends private calls,

@@ -362,11 +362,14 @@ async function setLive(on) {
   relisten();
 }
 
+/** What `listen` names a system by: its id from Trunk Recorder Pro 0.8.3, whose client.js has `systemId`; its short name before. (0: no system's id.) */
+const listenSystem = (short) => (api?.systemId ? ([...(rec.config?.systems ?? []), ...(rec.config?.conventional ?? [])].find((s) => s.shortName === short)?.id ?? 0) : short);
+
 function relisten() {
   if (!player) return;
   if (!settings.live) return rec.listen(false);
   // One system's when one is on the screen; else all, and the ones not shown are skipped.
-  if (shown.length === 1) rec.listen({ system: shown[0] });
+  if (shown.length === 1) rec.listen({ system: listenSystem(shown[0]) });
   else rec.listen();
 }
 
